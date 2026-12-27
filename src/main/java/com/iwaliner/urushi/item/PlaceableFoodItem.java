@@ -45,7 +45,6 @@ private java.util.function.Supplier<? extends EntityType<?>> entityType;
     public PlaceableFoodItem(java.util.function.Supplier<? extends EntityType<?>> p_54694_, Properties p_i48487_1_) {
         super(p_i48487_1_);
         entityType=p_54694_;
-        DispenserBlock.registerBehavior(this, DISPENSE_ITEM_BEHAVIOR);
     }
     public static final DispenseItemBehavior DISPENSE_ITEM_BEHAVIOR = new DefaultDispenseItemBehavior() {
         protected ItemStack execute(BlockSource source, ItemStack stack) {
@@ -125,7 +124,12 @@ private java.util.function.Supplier<? extends EntityType<?>> entityType;
         return InteractionResult.PASS;
     }
     @Override
-    public void appendHoverText(ItemStack p_41421_, @Nullable Level p_41422_, List<Component> list, TooltipFlag p_41424_) {
+    public void appendHoverText(ItemStack stack, @Nullable Level p_41422_, List<Component> list, TooltipFlag p_41424_) {
         UrushiUtils.setInfo(list,"placeablefood");
+        if(stack.getItem()==ItemAndBlockRegister.tanuki_udon.get()){
+            UrushiUtils.setInfo(list,"tanuki_udon");
+        }else if(stack.getItem()==ItemAndBlockRegister.mandarin.get()){
+            UrushiUtils.setInfo(list,"raccoon_food");
+        }
     }
 }
